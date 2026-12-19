@@ -104,17 +104,21 @@ nav a:hover{opacity:1}
 /* serviços feitos */
 .feitos .grade3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0 28px}
 .feito{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(6,29,68,.1)}
-.feito .par{display:grid;gap:4px}
-.feito figure{margin:0;position:relative}
-.feito img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.feito figcaption{position:absolute;left:10px;top:10px;padding:6px 10px;border-radius:8px;font:700 13px/1 Inter;background:#fff;color:var(--ink);border:2px solid var(--ink)}
-.feito .depois figcaption{background:var(--deep2);color:#fff;border-color:#fff}
-.feito.canto .antes img{object-position:top}.feito.canto .depois img{object-position:bottom}
+/* antes e depois: arrasta a barra para o lado */
+.arrasta{position:relative;aspect-ratio:1;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:50%}
+.arrasta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arrasta .a{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.arrasta .rot{position:absolute;top:10px;padding:7px 11px;border-radius:8px;font:700 13px/1 Inter;border:2px solid var(--ink);background:#fff;color:var(--ink);pointer-events:none;transition:opacity .15s}
+.arrasta .rot.ra{left:10px}.arrasta .rot.rd{right:10px;background:var(--deep2);color:#fff;border-color:#fff}
+.arrasta .pega{position:absolute;top:0;bottom:0;left:var(--p);width:48px;margin-left:-24px;outline:none}
+.arrasta .pega::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.45)}
+.arrasta .pega span{position:absolute;top:50%;left:0;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--deep2);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.arrasta .pega:focus-visible span{outline:3px solid #ffb703;outline-offset:3px}
 .feito .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .feito h3{font-size:20px}
 .feito p{color:var(--muted);font-size:15.5px}
 .feito .txt a{margin-top:auto;padding-top:6px;font:600 15px Inter;color:var(--deep)}
-@media (max-width:900px){.feitos .grade3{grid-template-columns:1fr}.feito .par{grid-template-columns:1fr 1fr}.feito img{aspect-ratio:1}}
+@media (max-width:900px){.feitos .grade3{grid-template-columns:1fr}}
 
 /* não é só a roldana */
 .anatomia{background:var(--soft)}
@@ -285,7 +289,7 @@ footer a{color:#fff}
   <div class="wrap">
     <span class="eyebrow">Serviços feitos</span>
     <h2>Veja como estava e como ficou.</h2>
-    <p class="lead">Box de clientes nossos, tirado dos vídeos do nosso Instagram. Em cada um, o antes e o depois são do mesmo serviço.</p>
+    <p class="lead">Arraste a barra para o lado e veja a diferença. São serviços nossos, tirados dos vídeos do Instagram.</p>
     <div class="grade3" id="feitos"></div>
     <a class="btn azul" href="https://www.instagram.com/brands_solutions/" target="_blank" rel="noopener">Ver mais no Instagram</a>
   </div>
@@ -454,9 +458,26 @@ footer a{color:#fff}
 
 
   $('feitos').innerHTML = FEITOS.map((s) => {
-    const foto = (q, nome) => `<figure class="${q}"><img src="midia/feito-${s.f}-${q}.jpg" width="640" height="640" loading="lazy" alt="${nome}: ${esc(s.titulo)}"><figcaption>${nome}</figcaption></figure>`;
-    return `<article class="feito ${s.f}"><div class="par">${foto('antes', 'Antes')}${foto('depois', 'Depois')}</div><div class="txt"><h3>${esc(s.titulo)}</h3><p>${esc(s.txt)}</p><a href="https://www.instagram.com/reel/${s.post}/" target="_blank" rel="noopener">Ver o vídeo no Instagram</a></div></article>`;
+    const foto = (q, nome) => `<img class="${q[0]}" src="midia/feito-${s.f}-${q}.jpg" width="720" height="720" loading="lazy" draggable="false" alt="${nome}: ${esc(s.titulo)}">`;
+    return `<article class="feito"><div class="arrasta">${foto('depois', 'Depois')}${foto('antes', 'Antes')}<span class="rot ra">Antes</span><span class="rot rd">Depois</span><div class="pega" role="slider" tabindex="0" aria-label="Comparar antes e depois: ${esc(s.titulo)}" aria-valuemin="0" aria-valuemax="100"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="txt"><h3>${esc(s.titulo)}</h3><p>${esc(s.txt)}</p><a href="https://www.instagram.com/reel/${s.post}/" target="_blank" rel="noopener">Ver o vídeo no Instagram</a></div></article>`;
   }).join('');
+  document.querySelectorAll('.arrasta').forEach((el) => {
+    const barra = el.querySelector('.pega'), ra = el.querySelector('.ra'), rd = el.querySelector('.rd'); let p = 50, ativo = null;
+    const por = (v) => {
+      p = Math.max(0, Math.min(100, v)); el.style.setProperty('--p', p + '%');
+      barra.setAttribute('aria-valuenow', String(Math.round(p))); barra.setAttribute('aria-valuetext', Math.round(100 - p) + '% do depois');
+      ra.style.opacity = p < 22 ? 0 : 1; rd.style.opacity = p > 78 ? 0 : 1;
+    };
+    const doDedo = (e) => { const r = el.getBoundingClientRect(); por((e.clientX - r.left) / r.width * 100); };
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; ativo = e.pointerId; el.setPointerCapture(ativo); if (e.pointerType === 'mouse') doDedo(e); });
+    el.addEventListener('pointermove', (e) => { if (e.pointerId === ativo) doDedo(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => el.addEventListener(n, () => { ativo = null; }));
+    barra.addEventListener('keydown', (e) => {
+      const v = { ArrowLeft: p - 5, ArrowDown: p - 5, ArrowRight: p + 5, ArrowUp: p + 5, Home: 0, End: 100 }[e.key];
+      if (v !== undefined) { e.preventDefault(); por(v); }
+    });
+    por(50);
+  });
 
   $('botoesPecas').innerHTML = PECAS.map((p, i) => `<button type="button" data-p="${i}">${i + 1}. ${esc(p.nome)}</button>`).join('');
   const vPeca = $('videoPeca'); let vendo = false;
