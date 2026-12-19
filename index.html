@@ -250,6 +250,16 @@ nav a:hover{opacity:1}
 .dica b{display:block;font:700 17px Outfit}
 .dica span{color:var(--muted);font-size:15px}
 @media (max-width:860px){.cuidar{grid-template-columns:1fr}.cuidar .celular{justify-self:center;max-width:260px}}
+/* no celular o vídeo aparece sem a moldura de telefone, na largura da tela */
+@media (max-width:760px){
+  .celular,.cuidar .celular{justify-self:stretch;width:100%;max-width:none;aspect-ratio:auto;padding:0;border-radius:0;background:none;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .celular video{grid-column:1/-1;height:auto;aspect-ratio:4/5;border-radius:22px}
+  .cuidar .celular video{aspect-ratio:3/4;object-position:50% 64%}
+  .celular .ilha,.celular .rotulo{display:none}
+  .celular .flutua{position:static;box-shadow:none}
+  .hero .wrap{gap:32px}
+  .cuidar{gap:28px}
+}
 
 /* dúvidas */
 .faq{background:var(--soft)}
