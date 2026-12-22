@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-pagina="links">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,7 +39,7 @@ a.b.zap small{color:rgba(255,255,255,.85)}
 a.b:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
 footer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.6)}
 </style>
-</head>
+<script src="medir.js"></script></head>
 <body>
 <main>
   <img class="logo" src="logo.png" alt="Brand's Solutions">
@@ -75,6 +75,7 @@ footer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.6)}
   const src = (new URLSearchParams(location.search).get('src') || 'bio').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20) || 'bio';
   document.getElementById('lSite').href = 'index.html?src=' + src;
   document.getElementById('lPreco').href = 'index.html?src=' + src + '#orcamento';
+  document.getElementById('lZap').addEventListener('click', () => { if (window.medir) window.medir('whatsapp', 'links'); });
   document.getElementById('lZap').href = 'https://wa.me/5513991501767?text=' + encodeURIComponent('Olá! Vim pelo link do Instagram e quero falar sobre a manutenção do meu box.');
 </script>
 </body>
