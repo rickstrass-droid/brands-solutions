@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Manutenção de box em Praia Grande | Brand's Solutions">
 <meta property="og:description" content="Não é só trocar a roldana. A manutenção completa do seu box, como pede a norma.">
-<meta property="og:image" content="https://rickstrass-droid.github.io/brands-solutions/midia/abertura-familia.jpg">
+<meta property="og:image" content="https://rickstrass-droid.github.io/brands-solutions/midia/capa.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"HomeAndConstructionBusiness","name":"Brand's Solutions","description":"Especialista em manutenção de box de vidro em Praia Grande.","telephone":"+55 13 99150-1767","image":"logo.png",
   "address":{"@type":"PostalAddress","addressLocality":"Praia Grande","addressRegion":"SP","addressCountry":"BR"},
-  "areaServed":"Praia Grande - SP","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"142"},
+  "areaServed":"Praia Grande - SP","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"143"},
   "sameAs":["https://www.instagram.com/brands_solutions/"]}
 ]}
 </script>
@@ -60,6 +60,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(6,29,68,.88);backdrop-fi
 .marca img{width:42px;height:42px;border-radius:50%;background:#fff}
 .marca b{font:700 17px Outfit;display:block;line-height:1.1}
 .marca small{font-size:12px;opacity:.75}
+.desde{flex:none;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:7px 13px;font:700 14px/1 Outfit;white-space:nowrap}
+@media (max-width:900px){.desde{margin-left:auto}}
 nav{margin-left:auto;display:flex;gap:26px;font:500 15px Inter}
 nav a{text-decoration:none;opacity:.85}
 nav a:hover{opacity:1}
@@ -256,14 +258,57 @@ footer a{color:#fff}
 .aparece{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .aparece.ja{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.aparece{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* avaliações do Google */
+.avals{background:#fff;padding-top:0}
+.avtopo{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.avnota{display:flex;align-items:center;gap:14px}
+.avnota b{font:800 52px/1 Outfit;color:var(--deep)}
+.avnota .est,.aval .est{color:#b26a00;letter-spacing:2px}
+.avnota small{display:block;color:var(--muted);font-size:14px}
+.avlista{list-style:none;margin:34px 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.aval{display:flex;flex-direction:column;gap:10px;margin:0;border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--soft)}
+.aval .est{font-size:15px;line-height:1}
+.aval blockquote{margin:0;font:600 17px/1.4 Outfit,Inter,sans-serif}
+.aval .quem{margin-top:auto;padding-top:8px;font:700 14px/1.4 Inter}
+.aval .quem small{display:block;font:500 13px Inter;color:var(--muted)}
+@media (max-width:1100px){.avlista{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.avals{padding-top:0}.avlista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px;scroll-padding:20px}.aval{flex:0 0 78%;scroll-snap-align:start}}
+/* capa: no computador a ordem é título, texto, botões, nota */
+.hero .abre{display:flex;flex-direction:column;align-items:flex-start}
+.hero .tela{display:contents}
+.hero .abre h1{order:1}.hero .abre .lead{order:2}.hero .abre .acoes{order:3}.hero .abre .google{order:4}
+/* capa: no celular a foto ocupa a tela toda e o texto vem por cima, em relevo */
+@media (max-width:760px){
+  .hero{padding-top:0;--tela:max(540px,calc(100svh - 69px));background:linear-gradient(180deg,#061d44 0,#061d44 var(--tela),var(--deep) 100%)}
+  .hero .wrap{display:block;position:static}
+  .hero .abre{display:block;position:relative;z-index:2}
+  .hero .tela{display:flex;flex-direction:column;justify-content:flex-end;height:var(--tela);padding-bottom:26px}
+  .hero .tela>*,.hero .abre>*{order:0}
+  .hero .tela h1{order:1;font-size:clamp(30px,9.9vw,46px);line-height:1.04;color:#fff;text-shadow:0 1px 0 #dbe4f1,0 2px 0 #b4c2d8,0 3px 0 #8799b6,0 4px 0 #5f7394,0 7px 10px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.55)}
+  .hero .tela h1 em{color:#ff8791;text-shadow:0 1px 0 #f0606d,0 2px 0 #cf3d4b,0 3px 0 #a52734,0 4px 0 #7a1822,0 7px 10px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.55)}
+  .hero .tela .google{order:2;margin-top:16px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+  .hero .tela .google small{opacity:1}
+  .hero .tela .acoes{order:3;margin-top:16px;gap:10px}
+  .hero .tela .acoes .btn{flex:1 1 100%}
+  .hero .tela .btn.red{box-shadow:0 4px 0 #8f1722,0 12px 24px rgba(0,0,0,.45)}
+  .hero .tela .btn.line{flex:0 0 calc(100% - 70px);min-height:46px;background:rgba(6,29,68,.55);border-color:rgba(255,255,255,.7)}
+  .hero .abre>.lead{margin-top:28px;max-width:none}
+  .fotobox{display:grid;margin:22px 0 0;position:relative;z-index:2}
+  .fotobox{position:static}.fotobox picture{display:contents}.fotobox source{display:none}
+  .fotobox .flutua{position:relative;inset:auto;z-index:2}
+  .fotobox img{position:absolute;z-index:0;top:0;left:0;width:100%;height:var(--tela);aspect-ratio:auto;object-position:50% 0;border-radius:0}
+  .hero::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:var(--tela);pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent 42%,rgba(6,29,68,.5) 58%,rgba(6,29,68,.78) 74%,rgba(6,29,68,.95) 90%,#061d44 100%)}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top">
     <a class="marca" href="#topo"><img src="logo.png" alt=""><span><b>Brand's Solutions</b><small>Manutenção de box · Praia Grande</small></span></a>
+    <span class="desde">Desde 2019</span>
     <nav aria-label="Seções">
-      <a href="#servicos">Serviços feitos</a><a href="#pecas">O que trocamos</a><a href="#orcamento">Agendar</a><a href="#duvidas">Dúvidas</a><a href="#sobre">Quem somos</a>
+      <a href="#servicos">Serviços feitos</a><a href="#avaliacoes">Avaliações</a><a href="#pecas">O que trocamos</a><a href="#orcamento">Agendar</a><a href="#sobre">Quem somos</a><a href="#duvidas">Dúvidas</a>
     </nav>
   </div>
 </header>
@@ -272,19 +317,21 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap">
     <div class="abre">
+      <div class="tela">
       <h1>Manutenção de box com quem é <em>especialista nisso.</em></h1>
-      <p class="lead">Porta travando, com barulho estranho, arrastando no piso? A manutenção vai muito além de trocar as "rodinhas": avaliamos todo o conjunto e todos os itens de segurança. Conte o que está acontecendo e a gente responde no WhatsApp.</p>
       <div class="acoes">
         <a class="btn red" href="#orcamento">Agendar a manutenção</a>
         <a class="btn line" href="#servicos">Ver antes e depois</a>
       </div>
       <a class="google" href="https://www.google.com/maps/search/?api=1&query=Brand%27s+Solutions+Praia+Grande" target="_blank" rel="noopener">
         <span class="nota">5,0</span>
-        <span><span class="est" aria-hidden="true">★★★★★</span><small>142 avaliações no Google</small></span>
+        <span><span class="est" aria-hidden="true">★★★★★</span><small>143 avaliações no Google</small></span>
       </a>
+      </div>
+      <p class="lead">Porta travando, com barulho estranho, arrastando no piso? A manutenção vai muito além de trocar as "rodinhas": avaliamos todo o conjunto e todos os itens de segurança. Conte o que está acontecendo e a gente responde no WhatsApp.</p>
     </div>
     <div class="fotobox">
-      <img src="midia/abertura-familia.jpg" width="910" height="1040" alt="Mãe e filho sorrindo no banho, com espuma no cabelo, ao lado do box de vidro" fetchpriority="high">
+      <picture><source media="(max-width:760px)" srcset="midia/capa-celular.jpg"><img src="midia/capa.jpg" width="1050" height="1200" alt="Banheiro limpo com box de vidro de correr" fetchpriority="high"></picture>
       <div class="flutua f1"><b>NBR 14.207</b>a norma do box</div>
       <div class="flutua f2"><b>8 itens</b>trocados e regulados</div>
     </div>
@@ -298,6 +345,17 @@ footer a{color:#fff}
     <p class="lead">Arraste a barra para o lado e veja a diferença. São serviços nossos, tirados dos vídeos do Instagram.</p>
     <div class="grade3" id="feitos"></div>
     <a class="btn azul" href="https://www.instagram.com/brands_solutions/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+  </div>
+</section>
+
+<section class="avals" id="avaliacoes">
+  <div class="wrap">
+    <div class="avtopo">
+      <div><span class="eyebrow">Avaliações no Google</span><h2>Quem já chamou, conta.</h2></div>
+      <div class="avnota"><b>5,0</b><span><span class="est" role="img" aria-label="5 estrelas">★★★★★</span><small>143 avaliações no Google</small></span></div>
+    </div>
+    <ul class="avlista" id="avals" tabindex="0" aria-label="Trechos de avaliações de clientes"></ul>
+    <a class="btn azul" href="https://www.google.com/maps/search/?api=1&query=Brand%27s+Solutions+Praia+Grande" target="_blank" rel="noopener">Ler as avaliações completas no Google</a>
   </div>
 </section>
 
@@ -381,14 +439,6 @@ footer a{color:#fff}
   </div>
 </section>
 
-<section class="faq" id="duvidas">
-  <div class="wrap">
-    <span class="eyebrow">Dúvidas</span>
-    <h2>O que todo mundo pergunta.</h2>
-    <div class="lista" id="faq"></div>
-  </div>
-</section>
-
 <section class="sobre" id="sobre">
   <div class="wrap grade">
     <div class="texto">
@@ -406,9 +456,16 @@ footer a{color:#fff}
     <div class="fatos">
       <div class="num"><b>Equipe própria</b><span>Quem vai na sua casa é da Brand's, não é terceirizado</span></div>
       <div class="num"><b>Só box</b><span>Manutenção é o nosso foco, não um serviço a mais</span></div>
-      <div class="num"><b>Desde 2019</b><span>Empresa aberta, com CNPJ</span></div>
       <div class="num"><b>WhatsApp 24 h</b><span>A visita a gente combina com você</span></div>
     </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <span class="eyebrow">Dúvidas</span>
+    <h2>O que todo mundo pergunta.</h2>
+    <div class="lista" id="faq"></div>
   </div>
 </section>
 </main>
@@ -443,6 +500,18 @@ footer a{color:#fff}
     { f: 'canto', titulo: 'Box de canto reinstalado', txt: 'O box antigo estava com mau funcionamento, desalinhado e com vazamento pela base. Fizemos a reinstalação completa do modelo de canto.', post: 'DcmgIJ6JVux' },
     { f: 'roldana', titulo: 'Roldana enferrujada trocada', txt: 'A roldana que saiu estava tomada de ferrugem. Manutenção concluída, sem folga e sem porta bamba.', post: 'DgPuwPKR1me' },
     { f: 'trilho', titulo: 'Trilho de cima limpo e revisado', txt: 'O vidro e o trilho estavam encardidos onde ninguém olha. Depois, limpos.', post: 'DYWud0YO8PG' },
+  ];
+  const AVALS = [
+    ['Fizeram uma manutenção no box que apresentava vazamento', 'Karine H.', 'Box com vazamento'],
+    ['Mandei um vídeo pra eles pelo WhatsApp, eles foram super atenciosos', 'Caroline L.', 'Box duro para correr'],
+    ['fez um trabalho perfeito no box do meu banheiro', 'Amanda S.', 'Box do banheiro'],
+    ['manutenção num box antigo dando vida nova ao mesmo', 'Paulo G.', 'Box antigo'],
+    ['todos os trabalhos saíram além da expectativa', 'Marcio R.', 'Sacada e boxes'],
+    ['A equipe é mega atenciosa, pontual e educada.', 'Cristina N.', 'Atendimento'],
+    ['A orientação dada é espetacular e altamente técnica', 'Luciana S.', 'Orientação'],
+    ['serviço limpo e preço justo!!!', 'Edilene H.', 'Cliente desde 2019'],
+    ['atendimento, pontualidade e serviço impecável, top demais.', 'Gilberto R.', 'Atendimento'],
+    ['Serviço muito bem feito, com capricho, muita limpeza e preço justo.', 'Marcelle C.', 'Capricho'],
   ];
   const FAQ = [
     ['Dá para trocar só a roldana?', 'Não é bem assim. Se trocar só as "rodinhas", pode ficar uma guia ressecada ou um limitador fora da posição. Por isso a gente avalia todo o conjunto e faz a manutenção completa, que resolve de vez.'],
@@ -487,6 +556,8 @@ footer a{color:#fff}
     });
     por(50);
   });
+
+  $('avals').innerHTML = AVALS.map(([t, n, a]) => `<li class="aval"><span class="est" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“${esc(t)}”</blockquote><p class="quem">${esc(n)}<small>${esc(a)}</small></p></li>`).join('');
 
   $('botoesPecas').innerHTML = PECAS.map((p, i) => `<button type="button" data-p="${i}">${i + 1}. ${esc(p.nome)}</button>`).join('');
   const vPeca = $('videoPeca'); let vendo = false;
