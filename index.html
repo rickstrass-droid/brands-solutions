@@ -628,12 +628,11 @@ footer a{color:#fff}
       sint.length ? `• O box está assim: ${sint.join(', ')}` : '',
       `• ${st.bairro.trim() ? st.bairro.trim() + ', ' : ''}${st.cidade}`,
       t === 'u' ? '' : `• Melhor período: ${st.periodo}`,
-      t === 'u' ? `(ref BS-URG/${src})` : `(ref BS/${src})`,
     ].filter(Boolean).join('\n'));
   };
 
   $('faq').innerHTML = FAQ.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('');
-  const geral = zap(`Olá! Vim pelo site e quero falar sobre a manutenção do meu box. (ref BS/${src})`);
+  const geral = zap(`Olá! Vim pelo site e quero falar sobre a manutenção do meu box.`);
   ['zapRodape', 'zapBarra', 'zapSobre'].forEach((id) => { $(id).href = geral; });
   if ('IntersectionObserver' in window) {
     const io2 = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ja'); io2.unobserve(e.target); } }), { threshold: .12 });
