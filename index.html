@@ -37,7 +37,8 @@ p{margin:0}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-section{padding:88px 0}
+section{padding:64px 0;scroll-margin-top:56px}
+@media (max-width:900px){section{padding:40px 0}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
 h2{font-size:clamp(30px,4.6vw,48px);font-weight:800;margin-top:14px}
@@ -67,7 +68,21 @@ nav a{text-decoration:none;opacity:.85}
 nav a:hover{opacity:1}
 .top .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media (max-width:900px){nav{display:none}.top .btn{margin-left:auto}}
-@media (max-width:520px){.marca small{display:none}}
+.abremenu{display:none}
+.so-cel{display:none}
+@media (max-width:900px){
+  header{background:linear-gradient(100deg,var(--night),var(--deep) 130%);border-bottom:3px solid var(--accent)}
+  .desde,.marca .so-pc,nav .so-pc{display:none}nav .so-cel{display:inline}
+  .marca{min-width:0}.marca .so-cel{display:block;font-size:13px;opacity:.9;margin-top:3px;white-space:nowrap}
+  .marca img{width:48px;height:48px;border:2px solid #fff}.marca b{font-size:18px;white-space:nowrap}
+  .abremenu{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:46px;padding:0 14px;border:0;border-radius:999px;background:#fff;color:var(--deep2);font:700 15px Inter;cursor:pointer}
+  .abremenu svg{width:20px;height:20px}
+  .abremenu .x,.abremenu[aria-expanded="true"] .l{display:none}.abremenu[aria-expanded="true"] .x{display:block}
+  nav.aberto{display:grid;gap:0;position:absolute;top:100%;left:0;right:0;margin:0;padding:6px 20px 16px;background:var(--night);box-shadow:0 24px 40px rgba(0,0,0,.45);max-height:calc(100svh - 72px);overflow:auto}
+  nav.aberto a{display:flex;align-items:center;min-height:52px;font-size:17px;opacity:1;border-bottom:1px solid rgba(255,255,255,.16)}
+  nav.aberto a:last-child{border:0}
+}
+@media (max-width:360px){.marca{gap:8px}.marca b{font-size:16px}.marca .cid{display:none}.abremenu{padding:0 11px}.top{gap:8px}}
 
 /* abertura */
 .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,#1553b8 0,transparent 60%),linear-gradient(160deg,var(--night),var(--deep2) 55%,var(--deep));color:#fff;padding:64px 0 130px}
@@ -96,7 +111,7 @@ nav a:hover{opacity:1}
 .f1{left:-60px;top:-24px}
 .f2{right:-40px;bottom:-24px}
 @media (max-width:900px){
-  .hero{padding:32px 0 150px}
+  .hero{padding:32px 0 72px}.hero::after{height:44px}
   .hero .wrap{grid-template-columns:1fr;gap:44px}
   .f1{left:-14px}.f2{right:-14px}
 }
@@ -124,23 +139,22 @@ nav a:hover{opacity:1}
 
 /* não é só a roldana */
 .anatomia{background:var(--soft)}
-.anat{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:40px}
-.palco{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:22px;box-shadow:0 20px 50px rgba(11,63,143,.08)}
-.anat>*{min-width:0}
-.pvideo{margin:0}
-.pvideo video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#0a0f1a}
-.pvideo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px;font-size:15px;color:var(--muted)}
-.pvideo figcaption a{flex:none;font-weight:600;color:var(--deep)}
-.pecas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pecas button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter;color:var(--ink);cursor:pointer}
-.pecas button[aria-pressed="true"]{border-color:var(--deep);background:var(--deep);color:#fff}
-.ficha{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:28px;min-height:250px}
-.ficha .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--deep);color:#fff;font:700 16px Outfit}
-.ficha h3{font-size:26px;margin-top:14px}
-.ficha p{margin-top:10px;color:var(--muted)}
-.ficha .gasta{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fff4f4;border:1px solid #ffd2d6;color:#7a1520;font-size:15px}
-.ficha .gasta b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-@media (max-width:900px){.anat{grid-template-columns:1fr}}
+.pecas{list-style:none;margin:28px 0 0;padding:0 0 12px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pecas::-webkit-scrollbar{display:none}
+.peca{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 26px rgba(11,63,143,.08)}
+.peca video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0a0f1a}
+.peca .txt{display:flex;flex-direction:column;gap:8px;flex:1;padding:16px 18px 18px}
+.peca h3{font-size:23px}
+.peca p{color:var(--muted);font-size:15.5px;line-height:1.5}
+.peca .gasta{padding:11px 14px;border-radius:12px;background:#fff4f4;border:1px solid #ffd2d6;color:#7a1520}
+.peca .gasta b{display:block;font-size:14px}
+.peca .leg{font-size:14px}
+.peca a{margin-top:auto;padding-top:4px;font:600 15px Inter;color:var(--deep)}
+.passa{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px;font:600 15px Inter;color:var(--muted)}
+.passa button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}
+.passa button:disabled{opacity:.3;cursor:default}
+@media (max-width:1000px){.peca{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:760px){.passa{justify-content:flex-start}.pecas{margin-inline:-20px;padding-inline:20px;scroll-padding:20px;gap:12px}.peca{flex-basis:86%}}
 
 /* orçamento */
 .orc{background:#fff}
@@ -170,7 +184,7 @@ nav a:hover{opacity:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 14px Inter;cursor:pointer;color:var(--ink)}
 @media(max-width:760px){#periodos{display:grid;grid-template-columns:repeat(3,1fr)}#periodos span{grid-column:1/-1}#periodos .chip{padding:9px 2px;white-space:nowrap}}.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
-@media (max-width:980px){.orc .grade{grid-template-columns:1fr}}
+@media (max-width:980px){.orc .grade{grid-template-columns:1fr;gap:20px;margin-top:24px}.passo{margin-bottom:0}}
 @media (max-width:560px){.pedido{padding:20px}.sintomas,.campos{grid-template-columns:1fr}}
 
 .seguranca{background:linear-gradient(160deg,#2a0d12,#4a121b 55%,#5c1620);color:#fff}
@@ -193,7 +207,7 @@ nav a:hover{opacity:1}
 .mostra .fecho{margin:0;flex-direction:column;align-items:flex-start}
 @media (max-width:860px){.mostra{grid-template-columns:1fr;gap:20px}}
 .sobre{background:#fff}
-.feitos{padding-top:42px;margin-top:-2px;position:relative;z-index:1;background:#fff}
+.feitos{padding-top:28px;margin-top:-2px;position:relative;z-index:1;background:#fff}
 .tempo{padding-top:16px}
 .sobre .grade{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:stretch}
 .sobre .grade>*{min-width:0}
@@ -287,9 +301,10 @@ footer a{color:#fff}
   .hero .tela>*,.hero .abre>*{order:0}
   .hero .tela h1{order:1;font-size:clamp(30px,9.9vw,46px);line-height:1.04;color:#fff;text-shadow:0 1px 0 #dbe4f1,0 2px 0 #b4c2d8,0 3px 0 #8799b6,0 4px 0 #5f7394,0 7px 10px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.55)}
   .hero .tela h1 em{color:#ff8791;text-shadow:0 1px 0 #f0606d,0 2px 0 #cf3d4b,0 3px 0 #a52734,0 4px 0 #7a1822,0 7px 10px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.55)}
-  .hero .tela .google{order:2;margin-top:12px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+  .hero .tela .google{order:3;margin-top:14px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
   .hero .tela .google small{opacity:1}
-  .hero .tela .acoes{display:none}
+  .hero .tela .acoes{order:2;margin-top:18px}.hero .tela .acoes .line{display:none}
+  .hero .tela .acoes .red{width:100%;padding:0 12px;font-size:clamp(14px,4.2vw,17px)}
   .hero .abre>.lead{margin-top:28px;max-width:none}
   .fotobox{display:grid;margin:22px 0 0;position:relative;z-index:2}
   .fotobox{position:static}.fotobox picture{display:contents}.fotobox source{display:none}
@@ -302,10 +317,11 @@ footer a{color:#fff}
 <body>
 <header>
   <div class="wrap top">
-    <a class="marca" href="#topo"><img src="logo.png" alt=""><span><b>Brand's Solutions</b><small>Manutenção de box · Praia Grande</small></span></a>
+    <a class="marca" href="#topo"><img src="logo.png" alt=""><span><b>Brand's Solutions</b><small class="so-pc">Manutenção de box · Praia Grande</small><small class="so-cel">Desde 2019<span class="cid"> · Praia Grande</span></small></span></a>
+    <button class="abremenu" id="abreMenu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path class="l" d="M4 6h16M4 12h16M4 18h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
     <span class="desde">Desde 2019</span>
-    <nav aria-label="Seções">
-      <a href="#servicos">Serviços feitos</a><a href="#avaliacoes">Avaliações</a><a href="#pecas">O que trocamos</a><a href="#orcamento">Agendar</a><a href="#sobre">Quem somos</a><a href="#duvidas">Dúvidas</a>
+    <nav id="menu" aria-label="Seções">
+      <a href="#servicos">Serviços feitos</a><a href="#avaliacoes">Avaliações</a><a href="#pecas">O que trocamos</a><a href="#orcamento"><span class="so-pc">Agendar</span><span class="so-cel">Conte o que o seu box está fazendo</span></a><a href="#sobre">Quem somos</a><a href="#duvidas">Dúvidas</a>
     </nav>
   </div>
 </header>
@@ -317,7 +333,7 @@ footer a{color:#fff}
       <div class="tela">
       <h1>Manutenção de box com quem é <em>especialista nisso.</em></h1>
       <div class="acoes">
-        <a class="btn red" href="#orcamento">Agendar a manutenção</a>
+        <a class="btn red" href="#orcamento">Conte o que o seu box está fazendo</a>
         <a class="btn line" href="#servicos">Ver antes e depois</a>
       </div>
       <a class="google" href="https://www.google.com/maps/search/?api=1&query=Brand%27s+Solutions+Praia+Grande" target="_blank" rel="noopener">
@@ -360,16 +376,9 @@ footer a{color:#fff}
   <div class="wrap">
     <span class="eyebrow">Por que não trocamos só a roldana</span>
     <h2>O box é um conjunto de itens de segurança.</h2>
-    <p class="lead">De que adianta trocar as "rodinhas" e o limitador não estar na posição correta? Ou o puxador estar batendo no vidro? Toque em cada peça e veja, em vídeo do nosso dia a dia, o que trocamos e por quê.</p>
-    <div class="anat">
-      <div class="palco">
-        <figure class="pvideo"><video id="videoPeca" muted playsinline loop preload="none"></video><figcaption><span id="legendaPeca"></span><a id="linkPeca" href="#" target="_blank" rel="noopener">Ver no Instagram</a></figcaption></figure>
-        <div class="pecas" id="botoesPecas" role="group" aria-label="As peças"></div>
-      </div>
-      <div>
-        <div class="ficha" id="ficha" aria-live="polite"></div>
-      </div>
-    </div>
+    <p class="lead">De que adianta trocar as "rodinhas" e o limitador não estar na posição correta? Ou o puxador estar batendo no vidro? Passe para o lado e veja, em vídeo do nosso dia a dia, o que trocamos e por quê.</p>
+    <ul class="pecas" id="listaPecas" tabindex="0" aria-label="As peças do box"></ul>
+    <div class="passa"><button type="button" id="pecaVolta" aria-label="Peça anterior"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>Passe para o lado</span><button type="button" id="pecaVai" aria-label="Próxima peça"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </section>
 
@@ -535,6 +544,7 @@ footer a{color:#fff}
     const foto = (q, nome) => `<img class="${q[0]}" src="midia/feito-${s.f}-${q}.jpg" width="720" height="720" loading="lazy" draggable="false" alt="${nome}: ${esc(s.titulo)}">`;
     return `<article class="feito"><div class="arrasta">${foto('depois', 'Depois')}${foto('antes', 'Antes')}<span class="rot ra">Antes</span><span class="rot rd">Depois</span><div class="pega" role="slider" tabindex="0" aria-label="Comparar antes e depois: ${esc(s.titulo)}" aria-valuemin="0" aria-valuemax="100"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="txt"><h3>${esc(s.titulo)}</h3><p>${esc(s.txt)}</p><a href="https://www.instagram.com/reel/${s.post}/" target="_blank" rel="noopener">Ver o vídeo no Instagram</a></div></article>`;
   }).join('');
+  let jaArrastou = false;
   document.querySelectorAll('.arrasta').forEach((el) => {
     const barra = el.querySelector('.pega'), ra = el.querySelector('.ra'), rd = el.querySelector('.rd'); let p = 50, ativo = null;
     const por = (v) => {
@@ -543,32 +553,52 @@ footer a{color:#fff}
       ra.style.opacity = p < 22 ? 0 : 1; rd.style.opacity = p > 78 ? 0 : 1;
     };
     const doDedo = (e) => { const r = el.getBoundingClientRect(); por((e.clientX - r.left) / r.width * 100); };
-    el.addEventListener('pointerdown', (e) => { if (e.button) return; ativo = e.pointerId; el.setPointerCapture(ativo); if (e.pointerType === 'mouse') doDedo(e); });
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; parar(); ativo = e.pointerId; el.setPointerCapture(ativo); if (e.pointerType === 'mouse') doDedo(e); });
     el.addEventListener('pointermove', (e) => { if (e.pointerId === ativo) doDedo(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => el.addEventListener(n, () => { ativo = null; }));
     barra.addEventListener('keydown', (e) => {
       const v = { ArrowLeft: p - 5, ArrowDown: p - 5, ArrowRight: p + 5, ArrowUp: p + 5, Home: 0, End: 100 }[e.key];
-      if (v !== undefined) { e.preventDefault(); por(v); }
+      if (v !== undefined) { e.preventDefault(); parar(); por(v); }
     });
     por(50);
+    let quadro = 0, espera = 0;
+    const quieta = () => { cancelAnimationFrame(quadro); clearTimeout(espera); quadro = espera = 0; };
+    const parar = () => { jaArrastou = true; quieta(); };
+    const balancar = () => {
+      const ini = performance.now(), dura = 2600;
+      const anda = (agora) => {
+        if (jaArrastou) return;
+        const f = Math.min(1, (agora - ini) / dura); el.style.setProperty('--p', 50 - 24 * Math.sin(f * 2 * Math.PI) + '%');
+        if (f < 1) quadro = requestAnimationFrame(anda); else espera = setTimeout(balancar, 1600);
+      };
+      quadro = requestAnimationFrame(anda);
+    };
+    if (!calmo && 'IntersectionObserver' in window) new IntersectionObserver((es) => {
+      quieta(); if (jaArrastou) return;
+      if (es[es.length - 1].isIntersecting) espera = setTimeout(balancar, 500); else por(50);
+    }, { threshold: .6 }).observe(el);
   });
+
+  const menu = $('menu'), abreMenu = $('abreMenu');
+  const porMenu = (sim) => { menu.classList.toggle('aberto', sim); abreMenu.setAttribute('aria-expanded', String(sim)); };
+  abreMenu.addEventListener('click', () => porMenu(!menu.classList.contains('aberto')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) porMenu(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('header')) porMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { porMenu(false); abreMenu.focus(); } });
 
   $('avals').innerHTML = AVALS.map(([t, n, a]) => `<li class="aval"><span class="est" role="img" aria-label="5 estrelas">★★★★★</span><blockquote>“${esc(t)}”</blockquote><p class="quem">${esc(n)}<small>${esc(a)}</small></p></li>`).join('');
 
-  $('botoesPecas').innerHTML = PECAS.map((p, i) => `<button type="button" data-p="${i}">${i + 1}. ${esc(p.nome)}</button>`).join('');
-  const vPeca = $('videoPeca'); let vendo = false;
-  const tocarPeca = () => { if (vendo && !calmo) vPeca.play().catch(() => {}); };
-  const mostrarPeca = (i) => {
-    const p = PECAS[i];
-    vPeca.poster = `midia/peca-${p.v}.jpg`; vPeca.src = `midia/peca-${p.v}.mp4`; vPeca.setAttribute('aria-label', `Vídeo: ${p.nome}. ${p.leg}`); tocarPeca();
-    $('legendaPeca').textContent = p.leg; $('linkPeca').href = `https://www.instagram.com/reel/${p.post}/`;
-    $('ficha').innerHTML = `<span class="n">${i + 1}</span><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><div class="gasta"><b>Quando gasta</b>${esc(p.gasta)}</div>`;
-    document.querySelectorAll('[data-p]').forEach((el) => el.setAttribute('aria-pressed', String(Number(el.dataset.p) === i)));
-  };
-  $('botoesPecas').addEventListener('click', (e) => { const el = e.target.closest('[data-p]'); if (el) mostrarPeca(Number(el.dataset.p)); });
-  if (calmo) vPeca.controls = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vendo = es[es.length - 1].isIntersecting; if (vendo) tocarPeca(); else vPeca.pause(); }, { threshold: .3 }).observe(vPeca); else vendo = true;
-  mostrarPeca(0);
+  const lista = $('listaPecas');
+  lista.innerHTML = PECAS.map((p) => `<li class="peca"><video muted playsinline loop preload="none" poster="midia/peca-${p.v}.jpg" src="midia/peca-${p.v}.mp4" aria-label="Vídeo: ${esc(p.nome)}. ${esc(p.leg)}"${calmo ? ' controls' : ''}></video><div class="txt"><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><p class="gasta"><b>Quando gasta</b>${esc(p.gasta)}</p><p class="leg">No vídeo: ${esc(p.leg)}</p><a href="https://www.instagram.com/reel/${p.post}/" target="_blank" rel="noopener">Ver no Instagram</a></div></li>`).join('');
+  const passo = () => lista.children[1].offsetLeft - lista.children[0].offsetLeft;
+  const pontas = () => { $('pecaVolta').disabled = lista.scrollLeft < 8; $('pecaVai').disabled = lista.scrollLeft > lista.scrollWidth - lista.clientWidth - 8; };
+  const andar = (d) => lista.scrollBy({ left: d * passo(), behavior: calmo ? 'auto' : 'smooth' });
+  $('pecaVolta').addEventListener('click', () => andar(-1)); $('pecaVai').addEventListener('click', () => andar(1));
+  lista.addEventListener('scroll', pontas, { passive: true }); addEventListener('resize', pontas); pontas();
+  if (!calmo && 'IntersectionObserver' in window) {
+    const olho = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .6 });
+    lista.querySelectorAll('video').forEach((v) => olho.observe(v));
+  }
 
   const SINTOMAS = [
     { t: 'O vidro estourou', tipo: 'u' }, { t: 'A porta caiu', tipo: 'u' },
