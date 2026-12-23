@@ -576,6 +576,24 @@ footer a{color:#fff}
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const DESCIDA = 2200;
+  let descendo = 0;
+  const pararDescida = () => { cancelAnimationFrame(descendo); descendo = 0; };
+  ['touchstart', 'wheel', 'keydown', 'mousedown', 'click'].forEach((t) => addEventListener(t, pararDescida, { passive: true, capture: true }));
+  document.querySelectorAll('a[href="#orcamento"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (calmo || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); pararDescida();
+    const alvo = $('orcamento'), folga = parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0, de = scrollY;
+    let t0 = 0;
+    const passo = (t) => {
+      t0 = t0 || t;
+      const k = Math.min(1, (t - t0) / DESCIDA), ate = alvo.getBoundingClientRect().top + scrollY - folga;
+      scrollTo({ top: de + (ate - de) * (1 - Math.cos(Math.PI * k)) / 2, behavior: 'instant' });
+      if (k < 1) descendo = requestAnimationFrame(passo); else { descendo = 0; location.hash = 'orcamento'; }
+    };
+    descendo = requestAnimationFrame(passo);
+  }));
+
 
   $('feitos').innerHTML = FEITOS.map((s) => {
     const foto = (q, nome) => `<img class="${q[0]}" src="midia/feito-${s.f}-${q}.jpg" width="720" height="720" loading="lazy" draggable="false" alt="${nome}: ${esc(s.titulo)}">`;
