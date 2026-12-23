@@ -6,11 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Manutenção de box em Praia Grande | Brand's Solutions</title>
 <meta name="description" content="Manutenção de box de vidro em Praia Grande seguindo a NBR 14.207: roldanas, guia, batentes, limitador e alinhamento. Nota 5,0 no Google.">
-<meta name="theme-color" content="#082f6b">
+<meta name="theme-color" content="#061d44">
+<script>/* altura real do aparelho: o Safari do iPhone mostra a pagina por tras da barra de baixo */if(matchMedia("(pointer:coarse)").matches)document.documentElement.style.setProperty("--aparelho",Math.max(screen.width,screen.height)-20+"px")</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Manutenção de box em Praia Grande | Brand's Solutions">
 <meta property="og:description" content="Não é só trocar a roldana. A manutenção completa do seu box, como pede a norma.">
-<meta property="og:image" content="https://rickstrass-droid.github.io/brands-solutions/midia/box-claro.jpg">
+<meta property="og:image" content="https://rickstrass-droid.github.io/brands-solutions/midia/abertura-box.jpg">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +73,7 @@ nav a:hover{opacity:1}
 .so-cel{display:none}
 @media (min-width:901px) and (max-width:1120px){.marca .so-pc{display:none}.marca b,nav a{white-space:nowrap}nav{gap:12px;font-size:14px}}
 @media (max-width:900px){
-  header{background:linear-gradient(100deg,var(--night),var(--deep) 130%);border-bottom:3px solid var(--accent)}
+  header{background:var(--night) linear-gradient(100deg,var(--night),var(--deep) 130%);border-bottom:3px solid var(--accent)}
   .desde,.marca .so-pc,nav .so-pc{display:none}nav .so-cel{display:inline}
   .marca{min-width:0}.marca .so-cel{display:block;font-size:13px;opacity:.9;margin-top:3px;white-space:nowrap}
   .marca img{width:48px;height:48px;border:2px solid #fff}.marca b{font-size:18px;white-space:nowrap}
@@ -319,7 +320,7 @@ footer a{color:#fff}
 .btn .ir,.btn .sub{display:none}
 @media (max-width:760px){
   .hero{--dobra:calc(100vh - 71px);--tela:calc(100vh - 71px);background:#fff;padding:0 0 8px;color:var(--ink)}
-  @supports (height:100svh){.hero{--dobra:calc(100svh - 71px);--tela:calc(100lvh - 71px)}}
+  @supports (height:100svh){.hero{--dobra:calc(100svh - 71px);--tela:calc(max(100lvh,var(--aparelho,0px)) - 71px)}}
   .hero::before,.hero::after{display:none}
   .hero .fotobox img{display:none}
   .hero .tela{position:relative;height:var(--dobra);min-height:430px;padding:0;margin:0 -20px;justify-content:flex-start}
@@ -327,7 +328,7 @@ footer a{color:#fff}
   .foto-cel img{width:100%;height:100%;object-fit:cover}
   .painel{display:flex;flex-direction:column;position:relative}
   .hero .tela h1{font-size:clamp(23px,7vw,30px);line-height:1.14;text-shadow:none;text-wrap:balance}
-  .hero .tela h1 em{color:inherit;text-shadow:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:6px}
+  .hero .tela h1 em{color:inherit;text-shadow:none;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-skip-ink:none;-webkit-text-decoration-skip:none}
   .hero .tela .acoes{margin-top:18px}
   .hero .tela .acoes .red{justify-content:space-between;text-align:left;min-height:72px;padding:12px 12px 12px 18px;border-radius:18px;font-size:clamp(14.5px,4.3vw,17px);line-height:1.2;background:#fff;color:var(--deep2);box-shadow:0 5px 0 #9db4d6,0 14px 26px rgba(0,0,0,.35)}
   .hero .tela .acoes .red:active{transform:translateY(4px);box-shadow:0 1px 0 #9db4d6}
@@ -340,7 +341,7 @@ footer a{color:#fff}
 }
 @media (max-width:760px){
   .hero{background:linear-gradient(180deg,var(--night) 0,var(--night) var(--tela),#fff var(--tela))}
-  .foto-cel{position:absolute;inset:0}.foto-cel img{object-position:50% 40%}
+  .foto-cel{position:absolute;inset:0}.foto-cel img{object-position:50% 0}
   .foto-cel::after{content:"";position:absolute;inset:auto 0 0;height:300px;background:linear-gradient(180deg,transparent,rgba(6,29,68,.86) 42%,var(--night))}
   .painel{margin-top:auto;padding:0 20px 14px;color:#fff}
   .hero .tela h1{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
@@ -364,7 +365,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="abre">
       <div class="tela">
-      <div class="foto-cel"><img src="midia/box-claro-celular.jpg" alt="Box de vidro de correr com perfil preto, em banheiro claro de azulejo branco"></div>
+      <div class="foto-cel"><img src="midia/abertura-box-celular.jpg" alt="Box de vidro de correr com perfil preto, em banheiro claro de azulejo branco"></div>
       <div class="painel">
       <h1>Manutenção de box com quem é <em>especialista nisso.</em></h1>
       <div class="acoes">
@@ -380,7 +381,7 @@ footer a{color:#fff}
       <p class="lead">Porta travando, com barulho estranho, arrastando no piso? A manutenção vai muito além de trocar as "rodinhas": avaliamos todo o conjunto e todos os itens de segurança. Conte o que está acontecendo e a gente responde no WhatsApp.</p>
     </div>
     <div class="fotobox">
-      <picture><source media="(max-width:760px)" srcset="midia/box-claro-celular.jpg"><img src="midia/box-claro.jpg" width="1050" height="1200" alt="Box de vidro de correr com perfil preto, em banheiro claro de azulejo branco" fetchpriority="high"></picture>
+      <picture><source media="(max-width:760px)" srcset="midia/abertura-box-celular.jpg"><img src="midia/abertura-box.jpg" width="1200" height="1372" alt="Box de vidro de correr com perfil preto, em banheiro claro de azulejo branco" fetchpriority="high"></picture>
       <div class="flutua f1"><b>NBR 14.207</b>a norma do box</div>
       <div class="flutua f2"><b>8 itens</b>trocados e regulados</div>
     </div>
